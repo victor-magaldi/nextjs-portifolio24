@@ -1,0 +1,53 @@
+---
+description: Stack e convenções do portfólio Next.js (App Router, conteúdo Markdown)
+alwaysApply: true
+---
+
+# Portfólio Next.js — stack e convenções
+
+## Stack atual (referência)
+
+| Pacote | Versão | Uso |
+|--------|--------|-----|
+| next | 14.0.4 | App Router em `src/app/` |
+| react / react-dom | ^18 | Componentes funcionais |
+| typescript | ^5 | `strict: true` |
+| gray-matter, remark, remark-html | ^4 / ^15 / ^16 | Posts em `contents/*.md` |
+| react-icons | ^5 (dev) | Ícones nos componentes |
+| eslint-config-next | 14.0.4 | `npm run lint` |
+
+Scripts: `dev`, `build`, `start`, `lint` — não inventar scripts sem alinhar com o usuário.
+
+## Estrutura
+
+- **Rotas**: `src/app/` (layout raiz, `page.tsx`, `api/route.ts`, rotas dinâmicas em `projects/[slug]/`).
+- **UI**: `src/components/<Nome>/` — um componente por pasta; CSS Modules (`styles.module.css` ou `*.module.css`).
+- **Conteúdo**: Markdown com frontmatter em `contents/`; slugs = nome do arquivo sem `.md`.
+- **Alias**: imports com `@/` → `src/*` (preferir `@/` em vez de caminhos relativos longos).
+
+## Padrões de código
+
+- Componentes React **funcionais**; tipar props com interfaces/types.
+- Páginas de projeto: SSG com `generateStaticParams`; manter `dynamicParams = false` se a lista de posts for fechada.
+- Leitura de posts: `fs` + `gray-matter` + pipeline `remark` → HTML; frontmatter típico: `title`, `author`.
+- Idioma da UI: **pt-BR** (`lang="pt-BR"` no layout).
+- Estilos globais em `src/app/globals.css`; estilos de componente em CSS Modules.
+
+## O que evitar
+
+- Pages Router (`pages/`) — o projeto usa só App Router.
+- Novas dependências de CMS ou MDX sem necessidade; o fluxo atual é Markdown em disco.
+- `dangerouslySetInnerHTML` fora do fluxo remark já existente para posts.
+- APIs ou hooks de Next 13 obsoletos se não existirem no código atual.
+
+## Migração Next.js (em breve)
+
+Ao atualizar Next (15+), priorizar:
+
+1. Alinhar `next`, `eslint-config-next` e tipos `@types/*` na mesma major.
+2. Revisar [guia de upgrade](https://nextjs.org/docs/app/building-your-application/upgrading) — params/searchParams async, `fetch` caching, e breaking changes da versão alvo.
+3. Rodar `npm run build` e `npm run lint` após o bump; corrigir avisos de ESLint do `eslint-config-next` novo.
+4. Manter `generateStaticParams` / SSG para `projects/[slug]`; validar leitura de `contents/` no build.
+5. Não misturar padrões antigos (ex.: `getStaticProps`) com App Router na mesma rota.
+
+Preferir mudanças incrementais compatíveis com 14 antes do bump, quando possível.
