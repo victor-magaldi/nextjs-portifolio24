@@ -9,14 +9,24 @@ alwaysApply: true
 
 | Pacote | Versão | Uso |
 |--------|--------|-----|
-| next | 14.0.4 | App Router em `src/app/` |
-| react / react-dom | ^18 | Componentes funcionais |
+| next | 16.x | App Router em `src/app/`, Turbopack por padrão |
+| react / react-dom | ^19 | Server/Client Components |
 | typescript | ^5 | `strict: true` |
 | gray-matter, remark, remark-html | ^4 / ^15 / ^16 | Posts em `contents/*.md` |
-| react-icons | ^5 (dev) | Ícones nos componentes |
-| eslint-config-next | 14.0.4 | `npm run lint` |
+| react-icons | ^5 | Ícones nos componentes |
+| eslint + eslint-config-next | ^9 / 16.x | `npm run lint` (ESLint CLI, não `next lint`) |
 
 Scripts: `dev`, `build`, `start`, `lint` — não inventar scripts sem alinhar com o usuário.
+
+## Next.js 16 — APIs assíncronas
+
+Em páginas e layouts, tratar como `Promise` e usar `await`:
+
+- `params` → `const { slug } = await params`
+- `searchParams` → `const { q } = await searchParams`
+- `cookies()` / `headers()` → `await cookies()`, `await headers()`
+
+Tipos: `params: Promise<{ slug: string }>` ou helpers `PageProps` via `npx next typegen`.
 
 ## Estrutura
 
@@ -28,6 +38,7 @@ Scripts: `dev`, `build`, `start`, `lint` — não inventar scripts sem alinhar c
 ## Padrões de código
 
 - Componentes React **funcionais**; tipar props com interfaces/types.
+- Client Components: diretiva `"use client"` (com espaço, nunca `"use-client"`).
 - Páginas de projeto: SSG com `generateStaticParams`; manter `dynamicParams = false` se a lista de posts for fechada.
 - Leitura de posts: `fs` + `gray-matter` + pipeline `remark` → HTML; frontmatter típico: `title`, `author`.
 - Idioma da UI: **pt-BR** (`lang="pt-BR"` no layout).
@@ -38,16 +49,9 @@ Scripts: `dev`, `build`, `start`, `lint` — não inventar scripts sem alinhar c
 - Pages Router (`pages/`) — o projeto usa só App Router.
 - Novas dependências de CMS ou MDX sem necessidade; o fluxo atual é Markdown em disco.
 - `dangerouslySetInnerHTML` fora do fluxo remark já existente para posts.
-- APIs ou hooks de Next 13 obsoletos se não existirem no código atual.
+- Padrões Pages Router: `getStaticProps`, `getServerSideProps`, `next/router`, `next/head`.
+- Acesso síncrono a `params`, `searchParams`, `cookies()` ou `headers()` em Server Components.
 
-## Migração Next.js (em breve)
+## Skill e referências
 
-Ao atualizar Next (15+), priorizar:
-
-1. Alinhar `next`, `eslint-config-next` e tipos `@types/*` na mesma major.
-2. Revisar [guia de upgrade](https://nextjs.org/docs/app/building-your-application/upgrading) — params/searchParams async, `fetch` caching, e breaking changes da versão alvo.
-3. Rodar `npm run build` e `npm run lint` após o bump; corrigir avisos de ESLint do `eslint-config-next` novo.
-4. Manter `generateStaticParams` / SSG para `projects/[slug]`; validar leitura de `contents/` no build.
-5. Não misturar padrões antigos (ex.: `getStaticProps`) com App Router na mesma rota.
-
-Preferir mudanças incrementais compatíveis com 14 antes do bump, quando possível.
+Para padrões detalhados do App Router, usar a skill de projeto `@nextjs` (`.cursor/skills/nextjs/`). Referências em `references/*.md`.

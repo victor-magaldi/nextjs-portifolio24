@@ -1,4 +1,4 @@
-"use-client";
+"use client";
 
 import ReactDOM from "react-dom";
 import { Dispatch, ReactNode, SetStateAction } from "react";
@@ -36,7 +36,7 @@ export function Modal({ setModalOpen, children }: ModalInterface) {
               className={styles.closeModal}
               onClick={(e) => {
                 e.preventDefault();
-                e.stopPropagation;
+                e.stopPropagation();
                 handleClose();
               }}
             >

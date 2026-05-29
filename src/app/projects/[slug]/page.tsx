@@ -16,13 +16,14 @@ export async function generateStaticParams() {
   return posts;
 }
 
-interface PageSlugProps {
-  params: {
+type PageSlugProps = {
+  params: Promise<{
     slug: string;
-  };
-}
+  }>;
+};
+
 export default async function Page({ params }: PageSlugProps) {
-  const { slug } = params;
+  const { slug } = await params;
   const contentDirectory = path?.join(process.cwd(), "contents");
   const filePath = path?.join(contentDirectory, `${slug}.md`);
   const fileContent = fs?.readFileSync(filePath, "utf8");

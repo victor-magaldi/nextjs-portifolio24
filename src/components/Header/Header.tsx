@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./styles.module.css";
 
 export function Header() {
@@ -7,16 +8,16 @@ export function Header() {
         <nav>
           <ul>
             <li>
-              <a href="/#contact">Sobre Mim</a>
+              <Link href="/#contact">Sobre Mim</Link>
             </li>
             <li>
-              <a href="/#contact">Habilidades</a>
+              <Link href="/#contact">Habilidades</Link>
             </li>
             <li>
-              <a href="/#contact">Projetos</a>
+              <Link href="/#contact">Projetos</Link>
             </li>
             <li>
-              <a href="/#contact">Fale comigo</a>
+              <Link href="/#contact">Fale comigo</Link>
             </li>
           </ul>
         </nav>

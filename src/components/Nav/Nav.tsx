@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaHome, FaTools } from "react-icons/fa";
 import { GiSkills } from "react-icons/gi";
 import { IoMdContact } from "react-icons/io";
@@ -10,28 +11,28 @@ export function Navigation() {
       <div className={styles.containerList}>
         <ul className={styles.listLinks}>
           <li className={styles.link}>
-            <a href="/#description">
+            <Link href="/#description">
               <FaHome size={30} color={"#0a8465"} />
               <span>Sobre</span>
-            </a>
+            </Link>
           </li>
           <li className={styles.link}>
-            <a href="/#projects">
+            <Link href="/#projects">
               <FaTools size={30} color={"#0a8465"} />
               <span>Projetos</span>
-            </a>
+            </Link>
           </li>
           <li className={styles.link}>
-            <a href="/#skills">
+            <Link href="/#skills">
               <GiSkills size={30} color={"#0a8465"} />
               <span>Habilidades</span>
-            </a>
+            </Link>
           </li>
           <li className={styles.link}>
-            <a href="/#contact">
+            <Link href="/#contact">
               <IoMdContact size={30} color={"#0a8465"} />
               <span>Contatos</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </div>
